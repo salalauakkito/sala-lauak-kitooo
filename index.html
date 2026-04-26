@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sala Lauak Kito</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5;}
+header{background:#8b4513;color:white;text-align:center;padding:15px;}
+.container{display:flex;justify-content:center;padding:20px;}
+.card{background:white;width:420px;padding:20px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.2);}
+select,input{width:100%;padding:10px;margin:5px 0 10px;border:1px solid #ccc;border-radius:6px;}
+button{width:100%;padding:10px;background:#8b4513;color:white;border:none;cursor:pointer;margin-top:10px;border-radius:6px;}
+button:hover{background:#6e3510;}
+#output{margin-top:15px;background:#fafafa;padding:10px;border-radius:10px;}
+.info{margin-top:15px;font-size:14px;line-height:1.6;}
+a{color:#8b4513;text-decoration:none;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Sala Lauak Kito</h2>
+<p>Pemesanan Online UMKM</p>
+</header>
+
+<div class="container">
+<div class="card">
+
+<h3>Pesan Produk</h3>
+
+<label>Jenis</label>
+<select id="jenis">
+<option>Matang</option>
+<option>Frozen</option>
+</select>
+
+<label>Paket</label>
+<select id="paket">
+<option value="10">10 pcs</option>
+<option value="30">30 pcs</option>
+<option value="50">50 pcs</option>
+<option value="80">80 pcs</option>
+<option value="100">100 pcs</option>
+</select>
+
+<label>Jumlah</label>
+<input type="number" id="jumlah" value="1">
+
+<button onclick="tambah()">Tambah Keranjang</button>
+
+<hr>
+
+<h3>Data Pemesan</h3>
+<input type="text" id="nama" placeholder="Nama">
+<input type="text" id="alamat" placeholder="Alamat">
+<input type="text" id="hp" placeholder="No HP">
+
+<h3>Upload Bukti Pembayaran</h3>
+<input type="file" id="bukti">
+
+<button onclick="checkout()">Konfirmasi Pesanan</button>
+
+<div id="output"></div>
+
+<!-- INFO TAMBAHAN -->
+<div class="info">
+
+<h3>Kontak & Lokasi</h3>
+
+📍 Alamat:<br>
+Jalan No 10, Purus, Kec. Padang Barat, Kota Padang, Sumatera Barat<br><br>
+
+🗺️ Google Maps:<br>
+<a href="https://www.google.com/maps?q=Jalan+No+10+Purus+Padang+Barat+Padang+Sumatera+Barat" target="_blank">
+Klik untuk lihat lokasi
+</a><br><br>
+
+📞 Contact Person:<br>
+081374548841
+
+</div>
+
+</div>
+</div>
+
+<script>
+let keranjang=[];
+let total=0;
+
+function tambah(){
+    let jenis=document.getElementById("jenis").value;
+    let paket=parseInt(document.getElementById("paket").value);
+    let jumlah=parseInt(document.getElementById("jumlah").value);
+
+    let harga=(jenis==="Frozen")?1200:1500;
+    let subtotal=paket*jumlah*harga;
+
+    keranjang.push({jenis,paket,jumlah,subtotal});
+    total+=subtotal;
+
+    alert("Masuk keranjang!");
+}
+
+function checkout(){
+    if(keranjang.length===0){
+        alert("Keranjang kosong!");
+        return;
+    }
+
+    let nama=document.getElementById("nama").value;
+    let alamat=document.getElementById("alamat").value;
+    let hp=document.getElementById("hp").value;
+    let
